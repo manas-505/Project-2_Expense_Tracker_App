@@ -1,0 +1,55 @@
+const Expense = require('../models/Expense');
+
+// ADD EXPENSE
+exports.addExpense = async (req, res) => {
+    try {
+        const { amount, description, category } = req.body;
+        const expense = await Expense.create({
+            amount,
+            description,
+            category,
+            UserId: req.user.userId   //Imp
+        });
+
+        res.status(201).json({ expense });
+    } catch (error) {
+        console.error('Error adding expense:', error);
+        res.status(500).json({ message: 'Server error while adding expense' });
+    }
+};
+
+// GET ONLY LOGGED-IN USER EXPENSES
+exports.getExpenses = async (req, res) => {
+    try {
+        const expenses = await Expense.findAll({
+            where: { UserId: req.user.userId }
+        });
+
+        res.status(200).json({ expenses });
+    } catch (error) {
+        console.error('Error fetching expenses:', error);
+        res.status(500).json({ message: 'Server error while fetching expenses' });
+    }
+};
+
+// DELETE ONLY OWN EXPENSE
+exports.deleteExpense = async (req, res) => {
+    try {
+        const expense = await Expense.findOne({
+            where: {
+                id: req.params.id,
+                UserId: req.user.userId
+            }
+        });
+
+        if (!expense) {
+            return res.status(403).json({ message: 'Not authorized' });
+        }
+
+        await expense.destroy();
+        res.status(200).json({ message: 'Expense deleted' });
+    } catch (error) {
+        console.error('Error deleting expense:', error);
+        res.status(500).json({ message: 'Server error while deleting expense' });
+    }
+};

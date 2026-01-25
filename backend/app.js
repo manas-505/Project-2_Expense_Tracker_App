@@ -1,0 +1,34 @@
+const express = require('express');
+require("dotenv").config();
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
+const userRoutes = require('./routes/userRoutes');
+const expenseRoutes = require('./routes/expenseRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
+const { sequelize } = require('./models');
+
+
+const app = express();
+const leaderboardRoutes = require('./routes/leaderboardRoutes');
+
+
+
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+app.use(bodyParser.json());
+
+app.use('/user', userRoutes);
+app.use('/expense', expenseRoutes);
+app.use('/payment', paymentRoutes);
+app.use('/user', leaderboardRoutes);
+
+sequelize.sync().then(() => {
+    app.listen(3000, () => {
+        console.log('Server running on port 3000');
+    });
+});
