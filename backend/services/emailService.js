@@ -1,3 +1,22 @@
+exports.sendMail = async (toEmail, resetLink) => {
+    await tranEmailApi.sendTransacEmail({
+        sender: {
+            email: "ms.manasmandal@gmail.com",
+            name: "Expense Tracker"
+        },
+        to: [{ email: toEmail }],
+        subject: "Reset your password",
+        htmlContent: `
+            <p>Click below to reset your password:</p>
+            <a href="${resetLink}">${resetLink}</a>
+        `
+    });
+};
+
+
+
+
+
 const SibApiV3Sdk = require('sib-api-v3-sdk');
 
 const client = SibApiV3Sdk.ApiClient.instance;
@@ -19,3 +38,5 @@ exports.sendMail = async (toEmail) => {
         htmlContent: "<p>This is a dummy password reset email.</p>"
     });
 };
+
+
