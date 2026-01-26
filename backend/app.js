@@ -1,5 +1,8 @@
 const express = require('express');
 require("dotenv").config();
+const path = require("path");
+
+
 const bodyParser = require('body-parser');
 const cors = require('cors');
 
@@ -12,6 +15,9 @@ const { sequelize } = require('./models');
 const app = express();
 const leaderboardRoutes = require('./routes/leaderboardRoutes');
 
+const aiRoutes = require("./routes/aiRoutes");
+
+
 
 
 app.use(cors({
@@ -22,6 +28,7 @@ app.use(cors({
 
 app.use(bodyParser.json());
 
+app.use("/ai", aiRoutes);
 app.use('/user', userRoutes);
 app.use('/expense', expenseRoutes);
 app.use('/payment', paymentRoutes);
