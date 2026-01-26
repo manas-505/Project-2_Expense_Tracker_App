@@ -30,16 +30,28 @@ exports.addExpense = async (req, res) => {
 // GET ONLY LOGGED-IN USER EXPENSES
 exports.getExpenses = async (req, res) => {
     try {
-        const expenses = await Expense.findAll({
-            where: { UserId: req.user.userId }
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+
+        const offset = (page - 1) * limit;
+
+        const { count, rows } = await Expense.findAndCountAll({
+            where: { UserId: req.user.userId },
+            limit: limit,
+            offset: offset,
+            order: [['createdAt', 'DESC']]
         });
 
-        res.status(200).json({ expenses });
+        res.status(200).json({
+            expenses: rows,
+            totalExpenses: count
+        });
     } catch (error) {
-        console.error('Error fetching expenses:', error);
-        res.status(500).json({ message: 'Server error while fetching expenses' });
+        console.error(error);
+        res.status(500).json({ message: 'Error fetching expenses' });
     }
 };
+
 
 // DELETE ONLY OWN EXPENSE
 exports.deleteExpense = async (req, res) => {
