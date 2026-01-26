@@ -16,6 +16,9 @@ const app = express();
 const leaderboardRoutes = require('./routes/leaderboardRoutes');
 
 const aiRoutes = require("./routes/aiRoutes");
+const passwordRoutes = require('./routes/passwordRoutes');
+
+
 
 
 
@@ -33,6 +36,7 @@ app.use('/user', userRoutes);
 app.use('/expense', expenseRoutes);
 app.use('/payment', paymentRoutes);
 app.use('/user', leaderboardRoutes);
+app.use('/password', passwordRoutes);
 
 sequelize.sync().then(() => {
     app.listen(3000, () => {
