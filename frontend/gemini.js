@@ -9,7 +9,7 @@ async function askGemini() {
         return;
     }
 
-    resultBox.innerText = "Thinking... 🤖";
+    resultBox.innerText = "Thinking...";
 
     try {
         const response = await fetch("http://localhost:3000/ai/suggest-category", {

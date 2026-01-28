@@ -29,7 +29,7 @@ async function buyPremium() {
             return;
         }
 
-        // ✅ CASHFREE v3 CHECKOUT
+        //  CASHFREE v3 CHECKOUT
         cashfree.checkout({
             paymentSessionId: data.paymentSessionId
         }).then(async () => {

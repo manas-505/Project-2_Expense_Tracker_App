@@ -19,10 +19,6 @@ const aiRoutes = require("./routes/aiRoutes");
 const passwordRoutes = require('./routes/passwordRoutes');
 
 
-
-
-
-
 app.use(cors({
     origin: '*',
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
