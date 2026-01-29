@@ -10,11 +10,8 @@ const userRoutes = require('./routes/userRoutes');
 const expenseRoutes = require('./routes/expenseRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const { sequelize } = require('./models');
-
-
 const app = express();
 const leaderboardRoutes = require('./routes/leaderboardRoutes');
-
 const aiRoutes = require("./routes/aiRoutes");
 const passwordRoutes = require('./routes/passwordRoutes');
 
@@ -34,8 +31,10 @@ app.use('/payment', paymentRoutes);
 app.use('/user', leaderboardRoutes);
 app.use('/password', passwordRoutes);
 
+const PORT = process.env.PORT || 3000;
+
 sequelize.sync().then(() => {
-    app.listen(3000, () => {
-        console.log('Server running on port 3000');
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
     });
 });
