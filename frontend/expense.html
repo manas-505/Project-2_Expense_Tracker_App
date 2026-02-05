@@ -2,6 +2,8 @@
 <html>
 <head>
     <title>Expense Tracker</title>
+    <script src="authGuard.js"></script>
+
 </head>
 <body>
 
@@ -19,6 +21,9 @@
     <button onclick="addExpense()">Add Expense</button>
     <button onclick="buyPremium()">Buy Premium Membership</button>
     <button onclick="showLeaderboard()">Show Leaderboard</button>
+    <button onclick="window.location.href='report.html'">
+  View Expense Report
+</button>
 
     <h3>Expenses</h3>
     <ul id="expenseList"></ul>
@@ -47,13 +52,13 @@
     <script src="leaderboard.js"></script>
 
 
-    <!-- Cashfree SDK MUST COME FIRST -->
+    
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script src="expense.js"></script>
     <script src="premium.js"></script>
 
     
-    <!-- ===== Ask Gemini AI Section ===== -->
+    
 <h2>Ask Gemini</h2>
 
 <input 
@@ -65,13 +70,11 @@
 <button onclick="askGemini()">Submit</button>
 
 <p id="geminiResult"></p>
-<!-- ===== End Gemini Section ===== -->
+
 
 <script src="gemini.js"></script>
 
-<button onclick="window.location.href='report.html'">
-  View Expense Report
-</button>
+
 
 </body>
 </html>

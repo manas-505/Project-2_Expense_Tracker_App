@@ -42,15 +42,21 @@ exports.getExpenses = async (req, res) => {
             order: [['createdAt', 'DESC']]
         });
 
+        const totalPages = Math.ceil(count / limit);
+
         res.status(200).json({
             expenses: rows,
+            currentPage: page,
+            totalPages: totalPages,
             totalExpenses: count
         });
+
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Error fetching expenses' });
     }
 };
+
 
 
 // DELETE ONLY OWN EXPENSE

@@ -27,6 +27,10 @@ app.use(bodyParser.json());
 app.use("/ai", aiRoutes);
 app.use('/user', userRoutes);
 app.use('/expense', expenseRoutes);
+
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+
 app.use('/payment', paymentRoutes);
 app.use('/user', leaderboardRoutes);
 app.use('/password', passwordRoutes);

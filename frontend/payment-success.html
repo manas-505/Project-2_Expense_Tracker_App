@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Success</title>
+</head>
+<body>
+
+<h2>Verifying payment...</h2>
+
+<script>
+    async function verify() {
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get("order_id");
+
+        const token = localStorage.getItem("token");
+
+        const res = await fetch("http://localhost:3000/payment/status", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": token
+            },
+            body: JSON.stringify({ orderId })
+        });
+
+        const data = await res.json();
+
+        alert(data.message);
+
+        if (data.token) {
+            localStorage.setItem("token", data.token);
+        }
+
+        window.location.href = "expense.html";
+    }
+
+    verify();
+</script>
+
+</body>
+</html>

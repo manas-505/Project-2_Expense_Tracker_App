@@ -1,8 +1,9 @@
+
 let cashfree;
 
 window.onload = function () {
     cashfree = Cashfree({
-        mode: "sandbox" // or "production"
+        mode: "sandbox" 
     });
 };
 
@@ -29,26 +30,10 @@ async function buyPremium() {
             return;
         }
 
-        //  CASHFREE v3 CHECKOUT
+        // CASHFREE v3 CHECKOUT WITH REDIRECT
         cashfree.checkout({
-            paymentSessionId: data.paymentSessionId
-        }).then(async () => {
-
-            const verify = await fetch('http://localhost:3000/payment/status', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token
-                },
-                body: JSON.stringify({ orderId: data.orderId })
-            });
-
-            const result = await verify.json();
-            alert(result.message);
-
-        }).catch((err) => {
-            console.error(err);
-            alert("TRANSACTION FAILED");
+            paymentSessionId: data.paymentSessionId,
+            redirectTarget: "_self"   // redirects to return_url after payment
         });
 
     } catch (err) {

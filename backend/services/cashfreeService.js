@@ -14,7 +14,10 @@ exports.createOrder = async (orderId) => {
         customer_details: {
             customer_id: "user_" + orderId,
             customer_phone: "9999999999"
-        }
+        },
+        order_meta: {
+        return_url: `http://localhost:3000/payment-success.html?order_id=${orderId}`
+    }
     };
 
     const response = await cashfree.PGCreateOrder(request);

@@ -1,5 +1,7 @@
 let currentPage = 1;
 let limit = localStorage.getItem("expenseLimit") || 10;
+let totalPages = 1;
+
 
 const token = localStorage.getItem("token");
 
@@ -21,9 +23,12 @@ document.getElementById("prevBtn").addEventListener("click", () => {
 });
 
 document.getElementById("nextBtn").addEventListener("click", () => {
-  currentPage++;
-  loadPaginatedExpenses();
+  if (currentPage < totalPages) {
+    currentPage++;
+    loadPaginatedExpenses();
+  }
 });
+
 
 async function loadPaginatedExpenses() {
   const res = await fetch(
@@ -35,9 +40,19 @@ async function loadPaginatedExpenses() {
 
   const data = await res.json();
 
-  renderExpenses(data.expenses);
-  updatePageInfo(data.currentPage, data.totalPages);
+  totalPages = Math.ceil(data.totalExpenses / limit);
+
+renderExpenses(data.expenses);
+updatePageInfo(currentPage, totalPages);
+updateButtons();
+
 }
+
+function updateButtons() {
+  document.getElementById("prevBtn").disabled = currentPage <= 1;
+  document.getElementById("nextBtn").disabled = currentPage >= totalPages;
+}
+
 
 function renderExpenses(expenses) {
   const list = document.getElementById("expenseList");

@@ -5,9 +5,9 @@ const sequelize = require('../config/database');
 exports.getLeaderboard = async (req, res) => {
     try {
         // only premium users
-        // if (!req.user.isPremium) {
-        //     return res.status(403).json({ message: 'Premium users only' });
-        // }
+        if (!req.user.isPremium) {
+            return res.status(403).json({ message: 'Premium users only' });
+        }
 
         const leaderboard = await User.findAll({
             attributes: [

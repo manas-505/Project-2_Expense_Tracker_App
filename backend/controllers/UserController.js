@@ -53,10 +53,13 @@ exports.login = async (req, res) => {
         return res.status(401).json({ message: 'User not authorized' });
     }
 
+
     const token = jwt.sign(
-        { userId: user.id },
-        'secretkey'
+            { userId: user.id, isPremium: user.isPremium },
+            process.env.JWT_SECRET,
+            { expiresIn: "7d" }
     );
+
 
     res.status(200).json({
         message: 'User login successful',
